@@ -9,46 +9,46 @@ const Services = () => {
   const servicesData = [
     {
       title: 'Advertising',
-      description: 'We turn bold ideas into powerful digital solutions that connect and engage...',
-      icon: assets.ads_icon
+      description: 'We build advertising campaigns that connect your brand with the right audience.',
+      icon: 'advertising'
     },
      {
-      title: 'Content marketing',
-      description: 'We help you execute your plan and deliver results',
-      icon: assets.marketing_icon
+      title: 'Content Marketing',
+      description: 'We plan and create useful content that attracts and grows your audience.',
+      icon: 'marketing'
     },
     {
-      title: 'Content writing',
-      description: 'We help you create a marketing strategy that drives',
-      icon: assets.content_icon
+      title: 'Copywriting',
+      description: 'We create marketing copy that drives conversions and builds trust.',
+      icon: 'copywriting'
     },
      {
-      title: 'Social media',
-      description: 'We help you build a strong social media presence and  engage with your audience.',
-      icon: assets.social_icon,
+      title: 'Social Media',
+      description: 'We grow your social presence and build stronger relationships with your audience.',
+      icon: 'social',
     }
   ]
 
   return (
-    <div id='services' className='relative flex flex-col items-center gap-7 px-4
-    sm:px-12 lg:px-24 xl:px-40 pt-30 text-gray-700 dark:text-white'> 
+    <section id='services' className='page-section services-section relative flex flex-col items-center gap-7 px-4
+    sm:px-12 lg:px-24 xl:px-40 text-gray-700 dark:text-white'>
 
-     <img src={assets.bgImage2} alt='' className='absolute -top-110 -left-70
-     -z-1 dark:hidden' />
+     <div className="services-decoration" aria-hidden="true">
+       <img src={assets.bgImage2} alt='' className="services-decoration-image dark:hidden" />
+     </div>
      <Title title='How can we help?'desc="From strategy to execution,we craft digital solutions that move your business 
      forward."/>
 
-     <div className="flex flex-col md:grid grid md:grid-cols-2">
+     <div className="services-grid">
   {servicesData.map((service, index) => (
     <ServiceCard
       key={index}
       service={service}
-      index={index}
     />
   ))}
 </div>
 
-    </div>
+    </section>
   )
 }
 

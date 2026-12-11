@@ -38,27 +38,27 @@ const ContactUs = () => {
   }
   return (
     <div
-      id="contact-us"
-      className="flex flex-col items-center gap-7 px-4 sm:px-12
-    lg:px-24 xl:px-40 pt-30 text-gray-700 dark:text-white"
+      id="contact"
+      className="page-section flex flex-col items-center gap-7 px-4 sm:px-12
+    lg:px-24 xl:px-40 text-gray-700 dark:text-white"
     >
       <Title
         title="Reach out to us"
         desc="from strategy to execution, we craft
-     digital solutions that move your business forwar."
+     digital solutions that move your business forward."
       />
 
-      <form onSubmit={onSubmit} className="grid sm:grid-cols-2 gap-3 sm:gap-5 max-w-2xl w-full">
+      <form onSubmit={onSubmit} className="contact-form grid sm:grid-cols-2 gap-3 sm:gap-5 max-w-2xl w-full">
 
         <div>
-          <p className="mb-2 text-sm font-medium">Your name</p>
+          <label htmlFor="contact-name">Your name</label>
           <div
             className="flex pl-3 rounded-lg border border-gray-300
         dark:border-gray-600"
           >
-            <img src={assets.person_icon} alt="" />
+            <img src={assets.person_icon} alt="" aria-hidden="true" />
             <input 
-              type="text" name="name"
+              id="contact-name" type="text" name="name"
               placeholder="Enter your name"
               className="w-full
             p-3 text-sm outline-none"
@@ -67,13 +67,14 @@ const ContactUs = () => {
         </div>
 
          <div>
-          <p className="mb-2 text-sm font-medium">Email Id</p>
+          <label htmlFor="contact-email">Email address</label>
           <div
             className="flex pl-3 rounded-lg border border-gray-300
         dark:border-gray-600"
           >
-            <img src={assets.email_icon} alt="" />
+            <img src={assets.email_icon} alt="" aria-hidden="true" />
             <input  name="email"
+              id="contact-email"
               type="email"
               placeholder="Enter your email"
               className="w-full
@@ -83,17 +84,16 @@ const ContactUs = () => {
         </div>
          
          <div className="sm:col-span-2">
-            <p className="mb-2 text-sm font-medium">Message</p>
-            <textarea name="message" rows={8} placeholder="Enter your message" className="w-full
+            <label htmlFor="contact-message">Message</label>
+            <textarea id="contact-message" name="message" rows={8} placeholder="Enter your message" className="w-full
             p-3 text-sm outline-none rounded-lg border border-gray-300
             dark:border-gray-600"required/>
          </div>
-          <button type='submit' className="w-max flex gap-2 bg-primary text-white
-          text-sm px-10 py-3 rounded-full cursor-pointer hover:scale-103
-          transition-all">
+          <button type='submit' className="agency-btn agency-btn--primary w-max">
             Submit <img src={assets.arrow_icon} alt='' className="w-4"/>
           </button>
       </form>
+      <p className="contact-success" hidden role="status">Thanks for reaching out. We’ll be in touch soon.</p>
     </div>
   );
 };

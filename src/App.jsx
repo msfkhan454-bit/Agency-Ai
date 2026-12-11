@@ -2,7 +2,6 @@ import React, { useState, useEffect } from "react";
 import Navbar from "./Components/Navbar";
 import Hero from './Components/Hero'
 import Trusted from "./Components/Trusted";
-import Title from "./Components/Title";
 import Services from "./Components/Services";
 import OurWork from "./Components/OurWork";
 import Teams from "./Components/Teams";
@@ -20,7 +19,7 @@ const App = () => {
   }, [theme]);
 
   return (
-    <div className={`${theme === "dark" ? "dark" : ""} dark:bg-black relative`}>
+    <div className={`${theme === "dark" ? "dark" : ""} dark:bg-gray-950 relative`}>
       <Toaster />
       <Navbar theme={theme} setTheme={setTheme} />
       <Hero />

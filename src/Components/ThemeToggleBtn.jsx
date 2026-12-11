@@ -3,33 +3,24 @@ import assets from '../assets/assets'
 export const ThemeToggleBtn = ({theme,setTheme}) => {
 
     
-   useEffect(()=>{
-    const prefersDarkMode = window.matchMedia('prefers-color-scheme: dark').matches;
-    setTheme(theme || (prefersDarkMode ? 'dark' : 'light'))
-   },[]) 
-
     useEffect(()=>{
         if(theme === 'dark'){
             document.documentElement.classList.add('dark')
         }else{
             document.documentElement.classList.remove('dark')
         }
-        localStorage.setItem('them',theme)
+        localStorage.setItem('theme',theme)
     },[theme])
   return (
-    <div>
-        <button>
-            {theme === 'dark' ? (
-                <img onClick={()=> setTheme('light')} src={assets.sun_icon} className='size-8.5 p-1.5
-                border border-gray-500 rounded-full'
-                alt="" />
-            ): (
-                <img onClick={() => setTheme('dark')} src={assets.moon_icon}
-                className='size-8.5 p-1.5
-                border border-gray-500 rounded-full' />
-            )}
-        </button>
-    </div>
+    <button
+      type="button"
+      onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
+      aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}
+      title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}
+      className="theme-toggle-button flex size-9 items-center justify-center rounded-full border border-gray-300 dark:border-gray-600"
+    >
+      <img src={theme === 'dark' ? assets.sun_icon : assets.moon_icon} className="size-5" alt="" aria-hidden="true" />
+    </button>
   )
 }
 export default ThemeToggleBtn

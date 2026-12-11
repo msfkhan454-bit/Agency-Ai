@@ -4,32 +4,31 @@ import { teamData } from '../assets/assets'
 
 const Teams = () => {
   return (
-    <div className='flex flex-col items-center gap-7 px-4 sm:px-12
-    lg:px-24 xl:px-40 pt-30 text-gray-800 dark:text-white'>
+    <section className='page-section flex flex-col items-center gap-7 px-4 sm:px-12
+    lg:px-20 xl:px-32 text-gray-800 dark:text-white'>
 
       <Title
         title='Meet the team'
         desc="A passionate team of digital experts dedicated to your brand's success."
       />
 
-      <div className='grid grid-cols-2 md:grid-cols-3
-      xl:grid-cols-4 gap-5'>
+      <div className='team-grid'>
         {teamData.map((team, index)=>(
-          <div key={index} className='flex max-sm:flex-cols items-center gap-5 p-4
+          <article key={index} className='team-card flex items-center gap-5 p-4
           rounded-xl border border-gray-100 dark:border-gray-700 bg-white 
           dark:bg-gray-900 shadow-xl shadow-gray-100 dark:shadow-white/5
-          hover:scale-103 transitioin-all duration-400'>
+          hover:scale-[1.01]'>
 
-            <img src={team.image} className ='w-12 h-12 rounded-full' alt='' />
+            <img src={team.image} alt={`${team.name}, ${team.title}`} />
             <div className='flex-1'>
-              <h3 className='font-bold text-sm'>{team.name}</h3>
-              <p className='text-xs opacity-60'>{team.title}</p>
+              <h3>{team.name}</h3>
+              <p className='text-xs'>{team.title}</p>
             </div>
-          </div>
+          </article>
         ))}
 
       </div>
-    </div>
+    </section>
   )
 }
 

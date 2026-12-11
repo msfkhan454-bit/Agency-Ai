@@ -32,12 +32,12 @@ import moon_icon from './moon_icon.svg'
 
 
 export const company_logos = [
-  microsoft_logo,
-  zoom_logo,
-  rakuten_logo,
-  coinbase_logo,
-  airbnb_logo,
-  google_logo,
+  { src: microsoft_logo, alt: 'Microsoft' },
+  { src: zoom_logo, alt: 'Zoom' },
+  { src: rakuten_logo, alt: 'Rakuten' },
+  { src: coinbase_logo, alt: 'Coinbase' },
+  { src: airbnb_logo, alt: 'Airbnb' },
+  { src: google_logo, alt: 'Google' },
 ]
 
 const assets = {
