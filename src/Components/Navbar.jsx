@@ -24,7 +24,7 @@ const Navbar = ({ theme, setTheme }) => {
         </nav>
 
         <div className="header-controls flex items-center gap-2 sm:gap-4">
-          <ThemeToggleBtn theme={theme} setTheme={setTheme} />
+          <ThemeToggleBtn theme={theme} setTheme={setTheme} visible={true} />
           <button type="button" className="nav-menu-button" onClick={() => setSidebarOpen(true)} aria-label="Open navigation" aria-controls="site-navigation" aria-expanded={sidebarOpen}>
             <img src={theme === "dark" ? assets.menu_icon_dark : assets.menu_icon} alt="" />
           </button>

@@ -4,10 +4,10 @@ import assets from '../assets/assets'
 const Footer = ({ theme }) => {
   const currentYear = new Date().getFullYear()
   const socialLinks = [
-    { label: 'Facebook', href: 'https://facebook.com', icon: assets.facebook_icon },
-    { label: 'Instagram', href: 'https://instagram.com', icon: assets.instagram_icon },
-    { label: 'LinkedIn', href: 'https://linkedin.com', icon: assets.linkedin_icon },
-    { label: 'X', href: 'https://x.com', icon: assets.twitter_icon },
+    { label: 'Facebook', href: 'https://www.facebook.com/asif.khan.777074/following', icon: assets.facebook_icon },
+    { label: 'Instagram', href: 'https://www.instagram.com/msfkhanw333/', icon: assets.instagram_icon },
+    { label: 'LinkedIn', href: 'https://www.linkedin.com/feed/', icon: assets.linkedin_icon },
+    { label: 'X', href: 'https://x.com/home?lang=en', icon: assets.twitter_icon },
   ]
 
   return (
